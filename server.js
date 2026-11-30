@@ -1,0 +1,38 @@
+require("dotenv").config();
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+let notes = [];
+let nextId = 1;
+
+// GET all notes
+app.get("/api/notes", (req, res) => {
+  res.json(notes);
+});
+
+// POST a new note
+app.post("/api/notes", (req, res) => {
+  const { title } = req.body;
+  if (!title) {
+    return res.status(400).json({ error: "Title is required" });
+  }
+  const note = { id: nextId++, title };
+  notes.push(note);
+  res.status(201).json(note);
+});
+
+// DELETE a note
+app.delete("/api/notes/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const exists = notes.some((n) => n.id === id);
+  if (!exists) {
+    return res.status(404).json({ error: "Note not found" });
+  }
+  notes = notes.filter((n) => n.id !== id);
+  res.status(200).json({ message: "Note deleted successfully" });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
