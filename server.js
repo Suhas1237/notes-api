@@ -34,5 +34,13 @@ app.delete("/api/notes/:id", (req, res) => {
   res.status(200).json({ message: "Note deleted successfully" });
 });
 
+
+// GET a single note
+app.get("/api/notes/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const note = notes.find((n) => n.id === id);
+  if (!note) return res.status(404).json({ error: "Note not found" });
+  res.json(note);
+});
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
