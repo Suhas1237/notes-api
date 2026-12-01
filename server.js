@@ -5,7 +5,7 @@ const app = express();
 app.use(express.json());
 
 let notes = [];
-let nextId = 1;
+let nextId = 1; 
 
 // GET all notes
 app.get("/api/notes", (req, res) => {
@@ -32,6 +32,16 @@ app.delete("/api/notes/:id", (req, res) => {
   }
   notes = notes.filter((n) => n.id !== id);
   res.status(200).json({ message: "Note deleted successfully" });
+});
+
+app.put("/api/notes/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const { title } = req.body;
+  const note = notes.find((n) => n.id === id);
+  if (!note) return res.status(404).json({ error: "Note not found" });
+  if (!title) return res.status(400).json({ error: "Title is required" });
+  note.title = title;
+  res.json(note);
 });
 
 const PORT = process.env.PORT || 3000;
