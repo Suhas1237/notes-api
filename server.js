@@ -9,6 +9,7 @@ app.use(express.json());
 
 app.get("/", (req, res) => res.send("Notes API is running"));
 
+app.use("/api/auth", require("./routes/auth"));
 app.use("/api/notes", require("./routes/notes"));
 
 const PORT = process.env.PORT || 3000;
